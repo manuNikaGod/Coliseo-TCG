@@ -1,0 +1,73 @@
+{
+  "recursos": [
+    {
+      "id": "mesa_principal",
+      "nombre": "Mesa Principal",
+      "tipo": "mesa",
+      "cantidad": 4
+    },
+    {
+      "id": "yugioh",
+      "nombre": "Decks YuGiOh",
+      "tipo": "baraja",
+      "cantidad": 10
+    },
+    {
+      "id": "magic",
+      "nombre": "Decks Magic",
+      "tipo": "baraja",
+      "cantidad": 8
+    },
+    {
+      "id": "one_piece",
+      "nombre": "Decks One Piece",
+      "tipo": "baraja",
+      "cantidad": 6
+    },
+    {
+      "id": "pokemon",
+      "nombre": "Decks Pokemon",
+      "tipo": "baraja",
+      "cantidad": 12
+    },
+    {
+      "id": "tapetes",
+      "nombre": "Tapetes de juego",
+      "tipo": "tapete",
+      "cantidad": 8
+    },
+    {
+      "id": "jueces",
+      "nombre": "Jueces disponibles",
+      "tipo": "juez",
+      "cantidad": 3
+    }
+  ],
+  "eventos": [
+    {
+      "id": "evento_001",
+      "nombre": "pichurri",
+      "tipo": "torneo",
+      "inicio": "2025-11-09T14:00:00",
+      "fin": "2025-11-09T16:00:00",
+      "recursos_ids": [
+        "mesa_principal",
+        "magic",
+        "tapetes",
+        "jueces"
+      ]
+    },
+    {
+      "id": "evento_002",
+      "nombre": "manuel",
+      "tipo": "sala_libre",
+      "inicio": "2025-11-10T14:00:00",
+      "fin": "2025-11-10T16:00:00",
+      "recursos_ids": [
+        "mesa_principal",
+        "magic",
+        "tapetes"
+      ]
+    }
+  ]
+}
