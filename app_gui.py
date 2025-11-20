@@ -149,7 +149,7 @@ class ColiseoTCGApp:
         self.limpiar_info_text()
         self.info_text.insert(tk.END, "=== RECURSOS DEL COLISEO TCG ===\n\n")
         
-        # CORREGIDO: Mostrar recursos agrupados correctamente
+        
         for recurso in self.recursos:
             self.info_text.insert(tk.END, f"• {recurso}\n")
         
@@ -203,7 +203,7 @@ class ColiseoTCGApp:
     
     
     def planificar_evento(self):
-        """Ventana para planificar nuevo evento CORREGIDA"""
+        
         self.ventana_evento = tk.Toplevel(self.root)
         self.ventana_evento.title("➕ Planificar Nuevo Evento")
         self.ventana_evento.geometry("600x700")

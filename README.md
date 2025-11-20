@@ -31,4 +31,4 @@ Sistema de gestión para un local de juegos de cartas coleccionables (TCG) donde
 
 1. **Ejecutar el programa:**
    ```bash
-   python main.py
+   python app_gui.py
