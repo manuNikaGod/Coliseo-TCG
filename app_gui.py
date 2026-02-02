@@ -156,7 +156,7 @@ class ColiseoTCGApp:
         self.info_text.insert(tk.END, f"\nTotal: {len(self.recursos)} tipos de recursos disponibles\n")
 
     def mostrar_estado_recursos(self):
-        """Muestra el estado actual REAL de todos los recursos con cantidades CORREGIDO"""
+        """Muestra el estado actual REAL de todos los recursos con cantidades """
         self.limpiar_info_text()
         self.info_text.insert(tk.END, "=== ESTADO REAL DE RECURSOS ===\n\n")
 
@@ -417,7 +417,7 @@ class ColiseoTCGApp:
         return disponibles
 
     def calcular_disponibilidad(self):
-        """Calcula la disponibilidad de recursos según la fecha y hora ingresadas CORREGIDA"""
+        """Calcula la disponibilidad de recursos según la fecha y hora ingresadas """
         try:
             # Validar fecha y hora
             fecha_hora_str = f"{self.fecha_var.get()} {self.hora_var.get()}"
@@ -519,8 +519,8 @@ class ColiseoTCGApp:
             # ✅✅✅ VERIFICACIÓN CRÍTICA - EVITAR SOLAPAMIENTO GENERAL ✅✅✅
             from utils import verificar_disponibilidad_general
             disponible_general, mensaje_general = verificar_disponibilidad_general(
-                self.eventos, inicio, fin
-        )
+                self.eventos, inicio, fin, self.tipo_var.get()
+            )
         
             if not disponible_general:
                 messagebox.showerror("Conflicto de Horario", mensaje_general)

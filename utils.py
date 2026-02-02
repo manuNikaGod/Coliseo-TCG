@@ -8,33 +8,26 @@ def hay_solapamiento(inicio1: datetime, fin1: datetime, inicio2: datetime, fin2:
     # Si algún evento empieza ANTES de que termine el otro, HAY SOLAPAMIENTO
     return (inicio1 < fin2) and (fin1 > inicio2)
 
-def verificar_disponibilidad_general(eventos_existentes, nuevo_inicio: datetime, nuevo_fin: datetime, evento_actual=None) -> Tuple[bool, str]:
+def verificar_disponibilidad_general(eventos_existentes, nuevo_inicio: datetime, nuevo_fin: datetime, tipo_nuevo: str, evento_actual=None) -> Tuple[bool, str]:
     """
-    EVITA SOLAPAMIENTO GENERAL
+    EVITA SOLAPAMIENTO: Permite sala_libre con sala_libre, bloquea si alguno es torneo.
     """
     eventos_en_conflicto = []
-    
+ 
     for evento_existente in eventos_existentes:
-        # Si estamos editando un evento existente, no lo comparemos consigo mismo
         if evento_actual and evento_existente.id == evento_actual.id:
-            continue
-            
-        # VERIFICAR SOLAPAMIENTO DE HORARIO
+            continue           
         if hay_solapamiento(evento_existente.inicio, evento_existente.fin, nuevo_inicio, nuevo_fin):
-            eventos_en_conflicto.append(evento_existente)
-    
-    # Si hay eventos en conflicto, NO permitir crear el nuevo evento
+            # Bloqueo si el nuevo es torneo O el que ya existe es torneo
+            if tipo_nuevo == "torneo" or evento_existente.tipo == "torneo":
+                eventos_en_conflicto.append(evento_existente)    
     if eventos_en_conflicto:
-        mensaje = f"❌ CONFLICTO DE HORARIO - Ya existe un evento en ese horario\n\n"
-        mensaje += "Eventos existentes:\n"
-        for evento in eventos_en_conflicto[:3]: 
-            mensaje += f"• {evento.nombre} ({evento.inicio.strftime('%H:%M')}-{evento.fin.strftime('%H:%M')})\n"
-        
-        if len(eventos_en_conflicto) > 3:
-            mensaje += f"... y {len(eventos_en_conflicto) - 3} más\n"
-        
+        mensaje = f"❌ CONFLICTO DE HORARIO - Un torneo no puede solaparse con otros eventos\n\n"
+        mensaje += "Eventos que bloquean:\n"
+        for e in eventos_en_conflicto:
+            mensaje += f"- {e.nombre} ({e.tipo})\n"
         return False, mensaje
-    
+        
     return True, "✅ Horario disponible"
 
 

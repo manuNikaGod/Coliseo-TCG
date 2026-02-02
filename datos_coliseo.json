@@ -45,19 +45,6 @@
   ],
   "eventos": [
     {
-      "id": "evento_001",
-      "nombre": "pichurri",
-      "tipo": "torneo",
-      "inicio": "2025-11-09T14:00:00",
-      "fin": "2025-11-09T16:00:00",
-      "recursos_ids": [
-        "mesa_principal",
-        "magic",
-        "tapetes",
-        "jueces"
-      ]
-    },
-    {
       "id": "evento_002",
       "nombre": "manuel",
       "tipo": "sala_libre",

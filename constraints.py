@@ -39,21 +39,8 @@ class ReglaTorneoBarajaUnica:
 
 class ReglaSalaLibreNoMezcla:
     def validar(self, evento, recursos_solicitados: List):
-        if evento.tipo == "sala_libre":
-            # Verificar si hay múltiples tipos de baraja
-            tipos_baraja = []
-            for recurso in recursos_solicitados:
-                if recurso.tipo == "baraja" and recurso.nombre.startswith("Decks"):
-                    tipo = recurso.nombre.replace("Decks ", "")
-                    if tipo not in tipos_baraja:
-                        tipos_baraja.append(tipo)
-            
-            if len(tipos_baraja) > 1:
-                return False, f"❌ En sala libre no se pueden mezclar barajas en la misma sesión. Tienes: {', '.join(tipos_baraja)}"
-         
-            
-        
-        return True, "✅ Regla de sala libre cumplida"    
+        # Se permite cualquier mezcla de barajas en sala libre
+        return True, "✅ Regla de sala libre cumplida (Mezcla de barajas permitida)"
     
 class GestorReglasColiseo:
     def __init__(self):
